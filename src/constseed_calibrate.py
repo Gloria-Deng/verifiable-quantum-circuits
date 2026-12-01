@@ -1,11 +1,7 @@
 # -*- coding: utf-8 -*-
-"""常量种子 invsqrt 模型全定义域标定 v3(2026-11-10)。
-v2 裁决结论:相位定标 F = out_frac + N_P + 1(37) 时,整数复算逐位复现
-tobeetaylor notebook 的 margin 声称(table 0.6434 / pwq3 0.5577)。
-v3 内容:
-- F 固定 37,只算正确约定;
-- 砍位量化改为"有效位截断"(27 位尾数,keep<27 才真砍);
-- 宽度扫描修正 F 公式(out + N_P + 1)。
+"""常量种子倒平方根（invsqrt）定点模型全定义域误差标定。
+
+在阶段定标 F = out_frac + N_P + 1 (37) 下逐点精确校验 3,133,452 个输入点的绝对误差上界与尾数截断影响。
 """
 import math
 import numpy as np
@@ -118,7 +114,7 @@ for n1 in (14, 15, 16, 17, 18):
 rows.sort(key=lambda t: t[4])
 print(f"{'n1':>4} {'grd':>4} {'out':>4} | {'margin':>9} | {'keep26 total':>12}")
 for n1, gr, out, r0, r26 in rows:
-    mark = "  <-- mrmeows spec" if (n1, gr, out) == (16, 24, 26) else ""
+    mark = "  <-- baseline (16,24,26)" if (n1, gr, out) == (16, 24, 26) else ""
     print(f"{n1:>4} {gr:>4} {out:>4} | {r0:>9.4f} | {r26:>12.4f}{mark}")
 print("BEST keep-26 combo:", rows[0][:3], f"total={rows[0][4]:.4f}")
 print("CALIBRATION_DONE")
